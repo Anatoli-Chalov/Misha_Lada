@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LADA 2110</title>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: red;
+            text-align: center;
+            font-size: 36px;
+        }
+        .back {
+            margin-bottom: 20px;
+        }
+        .back a {
+            color: white;
+            background: black;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .back a:hover {
+            background: red;
+        }
+        .specs {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 18px;
+        }
+        .specs p {
+            margin: 10px 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid red;
+        }
+        .photo-label {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 5px;
+            color: red;
+        }
+        .price-block {
+            background: red;
+            color: white;
+            text-align: center;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 25px 0 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="back">
+            <a href="index.html">← Назад в каталог</a>
+        </div>
+        
+        <h1>LADA 2110</h1>
+        
+        <div class="price-block">
+            💰 Цена: от 250 000 ₽
+        </div>
+
+        <div class="specs">
+            <h2 style="color: red;">Характеристики:</h2>
+            <p>• Двигатель: 1.6 л, 8/16 клапанов</p>
+            <p>• Мощность: 80-98 л.с.</p>
+            <p>• Расход топлива: 7.5 л / 100 км</p>
+            <p>• Максимальная скорость: 180 км/ч</p>
+            <p>• Разгон 0-100 км/ч: 12 секунд</p>
+            <p>• Привод: передний</p>
+            <p>• Цвета: белый, черный, синий, серебристый, красный</p>
+        </div>
+        
+        <h2 style="color: red; text-align: center;">Фотогалерея</h2>
+        <div class="gallery">
+            <div>
+                <img src="2110_front.jpg" onerror="this.src='https://fakeimg.pl/400x200/red/white?text=2110+перед'">
+                <div class="photo-label">Вид спереди</div>
+            </div>
+            <div>
+                <img src="2110_side.jpg" onerror="this.src='https://fakeimg.pl/400x200/red/white?text=2110+бок'">
+                <div class="photo-label">Вид сбоку</div>
+            </div>
+            <div>
+                <img src="2110_back.jpg" onerror="this.src='https://fakeimg.pl/400x200/red/white?text=2110+зад'">
+                <div class="photo-label">Вид сзади</div>
+            </div>
+            <div>
+                <img src="2110_interior.jpg" onerror="this.src='https://fakeimg.pl/400x200/red/white?text=2110+салон'">
+                <div class="photo-label">Салон</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
