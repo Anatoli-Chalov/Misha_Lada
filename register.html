@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Регистрация — LADA</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #0b0b0b;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background: #0d0d0d;
+            color: #ff2a2a;
+            text-align: center;
+            padding: 20px;
+            border-bottom: 4px solid #ff2a2a;
+            box-shadow: 0 8px 20px rgba(255, 30, 30, 0.15);
+        }
+        .header h1 {
+            margin: 0;
+            letter-spacing: 4px;
+            font-size: 36px;
+        }
+        .auth-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+        .auth-box {
+            width: 100%;
+            max-width: 420px;
+            background: #181818;
+            padding: 30px 25px;
+            border-radius: 20px;
+            border: 2px solid #a00d0d;
+            box-shadow: 0 0 30px rgba(255, 20, 20, 0.12);
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: #111;
+            color: #aaa;
+            border: 1px solid #3a1a1a;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+        .tab-btn.active {
+            background: linear-gradient(145deg, #d41b1b, #a00d0d);
+            color: #fff;
+            border-color: #ff4d4d;
+        }
+        .auth-box input {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 8px 0;
+            border: 2px solid #3a1a1a;
+            border-radius: 12px;
+            background: #0f0f0f;
+            color: #eee;
+            font-size: 16px;
+            outline: none;
+            transition: 0.15s;
+        }
+        .auth-box input:focus {
+            border-color: #cc1a1a;
+            box-shadow: 0 0 14px rgba(255, 30, 30, 0.15);
+        }
+        .submit-btn {
+            background: linear-gradient(145deg, #d41b1b, #a00d0d);
+            color: white;
+            padding: 14px;
+            border: 1px solid #ff4d4d40;
+            width: 100%;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-top: 14px;
+            box-shadow: 0 6px 0 #4f0a0a;
+            transition: 0.15s;
+        }
+        .submit-btn:hover {
+            background: #e02222;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #4f0a0a, 0 10px 24px rgba(255, 30, 30, 0.25);
+        }
+        #statusMsg {
+            margin-top: 16px;
+            text-align: center;
+            font-weight: 600;
+            min-height: 22px;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #ccc;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.15s;
+        }
+        .back-link:hover {
+            color: #ff4d4d;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>LADA</h1>
+    </div>
+
+    <div class="auth-wrapper">
+        <div class="auth-box">
+            <div class="tabs">
+                <button class="tab-btn active" id="tabReg" onclick="switchTab('reg')">Регистрация</button>
+                <button class="tab-btn" id="tabLogin" onclick="switchTab('login')">Вход</button>
+            </div>
+
+            <!-- Форма регистрации -->
+            <form id="regForm">
+                <input type="text" id="regName" placeholder="Ваше имя" required>
+                <input type="email" id="regEmail" placeholder="Email" required>
+                <input type="password" id="regPass" placeholder="Пароль (минимум 4 символа)" minlength="4" required>
+                <button type="submit" class="submit-btn">Зарегистрироваться</button>
+            </form>
+
+            <!-- Форма входа -->
+            <form id="loginForm" class="hidden">
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPass" placeholder="Пароль" required>
+                <button type="submit" class="submit-btn">Войти</button>
+            </form>
+
+            <div id="statusMsg"></div>
+            <a href="index.html" class="back-link">← Вернуться на главную</a>
+        </div>
+    </div>
+
+    <script>
+        const statusMsg = document.getElementById('statusMsg');
+        const regForm = document.getElementById('regForm');
+        const loginForm = document.getElementById('loginForm');
+        const tabReg = document.getElementById('tabReg');
+        const tabLogin = document.getElementById('tabLogin');
+
+        function switchTab(mode) {
+            statusMsg.innerHTML = '';
+            if (mode === 'reg') {
+                regForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+                tabReg.classList.add('active');
+                tabLogin.classList.remove('active');
+            } else {
+                regForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                tabReg.classList.remove('active');
+                tabLogin.classList.add('active');
+            }
+        }
+
+        // Регистрация
+        regForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const pass = document.getElementById('regPass').value;
+
+            const users = JSON.parse(localStorage.getItem('lada_users') || '[]');
+            if (users.some(u => u.email === email)) {
+                statusMsg.style.color = '#ff5e5e';
+                statusMsg.innerHTML = '❌ Такой Email уже зарегистрирован!';
+                return;
+            }
+
+            users.push({ name, email, pass });
+            localStorage.setItem('lada_users', JSON.stringify(users));
+            localStorage.setItem('lada_currentUser', JSON.stringify({ name, email }));
+
+            statusMsg.style.color = '#6fcf97';
+            statusMsg.innerHTML = '✅ Успешно! Переход на главную...';
+            setTimeout(() => { window.location.href = 'index.html'; }, 1000);
+        });
+
+        // Вход
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const pass = document.getElementById('loginPass').value;
+
+            const users = JSON.parse(localStorage.getItem('lada_users') || '[]');
+            const user = users.find(u => u.email === email && u.pass === pass);
+
+            if (!user) {
+                statusMsg.style.color = '#ff5e5e';
+                statusMsg.innerHTML = '❌ Неверный Email или пароль!';
+                return;
+            }
+
+            localStorage.setItem('lada_currentUser', JSON.stringify({ name: user.name, email: user.email }));
+            statusMsg.style.color = '#6fcf97';
+            statusMsg.innerHTML = `✅ С возвращением, ${user.name}!`;
+            setTimeout(() => { window.location.href = 'index.html'; }, 1000);
+        });
+    </script>
+
+</body>
+</html>

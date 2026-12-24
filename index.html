@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -12,11 +13,10 @@
         body {
             margin: 0;
             font-family: 'Segoe UI', Arial, sans-serif;
-            background: #0b0b0b;  /* глубокий чёрный фон */
+            background: #0b0b0b;
             color: #e0e0e0;
         }
 
-        /* ХЕДЕР — чёрный с красным акцентом */
         .header {
             background: #0d0d0d;
             color: #ff2a2a;
@@ -38,7 +38,6 @@
             margin: 8px 0 0;
         }
 
-        /* МЕНЮ — тёмное, с красным ховером */
         .menu {
             background: #1a1a1a;
             text-align: center;
@@ -68,7 +67,6 @@
             transform: scale(1.04);
         }
 
-        /* КОНТЕЙНЕР — чёрный с лёгким свечением */
         .container {
             max-width: 1100px;
             margin: 0 auto;
@@ -82,7 +80,6 @@
             padding: 10px 0;
         }
 
-        /* Заголовки блоков */
         .block h2, .block h2[style] {
             color: #ff3b3b !important;
             text-align: center;
@@ -95,7 +92,6 @@
             margin-bottom: 24px;
         }
 
-        /* Преимущества — красные карточки на чёрном */
         .advantages {
             display: flex;
             flex-wrap: wrap;
@@ -123,7 +119,6 @@
             box-shadow: 0 12px 0 #4f0a0a, 0 16px 32px rgba(255, 30, 30, 0.2);
         }
 
-        /* ПОЛОСА ИЗ ФОТОГРАФИЙ */
         .photo-strip {
             margin: 30px 0 40px;
             overflow: hidden;
@@ -155,7 +150,6 @@
             100% { transform: translateX(-50%); }
         }
 
-        /* МОДЕЛЬНЫЙ РЯД — тёмная карточка */
         .shop-info {
             text-align: center;
             margin-bottom: 30px;
@@ -238,7 +232,6 @@
             flex-shrink: 0;
         }
 
-        /* Этапы, команда — красные карточки */
         .steps, .team {
             display: flex;
             flex-wrap: wrap;
@@ -265,7 +258,6 @@
             box-shadow: 0 10px 0 #4f0a0a, 0 14px 30px rgba(255, 30, 30, 0.15);
         }
 
-        /* ФОРМА — на чёрном */
         .form {
             background: #1a1a1a;
             padding: 28px 24px;
@@ -331,7 +323,6 @@
             background: #111;
         }
 
-        /* КОНТАКТЫ */
         .map iframe {
             border-radius: 16px;
             border: 2px solid #2a1a1a;
@@ -352,7 +343,6 @@
             color: #ff5e5e;
         }
 
-        /* ZERO-БЛОК */
         .myblock {
             background: #151515;
             background: radial-gradient(circle at 10% 20%, #1f1212, #0b0b0b);
@@ -379,7 +369,6 @@
             font-size: 22px;
         }
 
-        /* ПОДВАЛ */
         .footer {
             background: #0d0d0d;
             color: #ccc;
@@ -424,7 +413,6 @@
             opacity: 0.7;
         }
 
-        /* адаптив */
         @media (max-width: 600px) {
             .header h1 { font-size: 30px; }
             .menu a { margin: 0 6px; padding: 6px 12px; font-size: 14px; }
@@ -446,6 +434,7 @@
         <a href="#models">Модели</a>
         <a href="#team">Команда</a>
         <a href="#contacts">Контакты</a>
+        <a href="register.html" id="authLink" style="border-color: #ff2a2a; color: #ff4d4d;">Войти / Регистрация</a>
     </div>
 
     <div class="container">
@@ -463,7 +452,6 @@
 
         <hr>
 
-        <!-- ПОЛОСА ИЗ ФОТОГРАФИЙ -->
         <div class="photo-strip">
             <div class="strip-container">
                 <img src="lada1.jpg" onerror="this.src='https://fakeimg.pl/200x150/1a1a1a/ff4d4d?text=LADA+1&font=bold'">
@@ -473,7 +461,6 @@
                 <img src="lada5.jpg" onerror="this.src='https://fakeimg.pl/200x150/1a1a1a/ff4d4d?text=LADA+5&font=bold'">
                 <img src="lada6.jpg" onerror="this.src='https://fakeimg.pl/200x150/1a1a1a/ff4d4d?text=LADA+6&font=bold'">
                 <img src="lada7.jpg" onerror="this.src='https://fakeimg.pl/200x150/1a1a1a/ff4d4d?text=LADA+7&font=bold'">
-                <!-- дублируем для бесконечности -->
                 <img src="lada1.jpg" onerror="this.src='https://fakeimg.pl/200x150/1a1a1a/ff4d4d?text=LADA+1&font=bold'">
                 <img src="lada2.jpg" onerror="this.src='https://fakeimg.pl/200x150/1a1a1a/ff4d4d?text=LADA+2&font=bold'">
                 <img src="lada3.jpg" onerror="this.src='https://fakeimg.pl/200x150/1a1a1a/ff4d4d?text=LADA+3&font=bold'">
@@ -486,13 +473,12 @@
 
         <hr>
 
-        <!-- МОДЕЛЬНЫЙ РЯД -->
         <div class="block" id="models">
             <div class="shop-info">
                 <h1>АВТОСАЛОН LADA</h1>
                 <p>"АвтоВАЗ — легенда на дорогах России"</p>
             </div>
-            
+
             <div class="models-list">
                 <h3>КАТАЛОГ АВТОМОБИЛЕЙ</h3>
                 <ul>
@@ -535,7 +521,6 @@
 
         <hr>
 
-        <!-- ФОРМА С ОТПРАВКОЙ НА ПОЧТУ -->
         <div class="block">
             <h2>Заявка на покупку</h2>
             <div class="form">
@@ -564,7 +549,6 @@
             </div>
         </div>
 
-        <!-- ZERO-БЛОК -->
         <div class="myblock">
             <h2>АвтоВАЗ — легенда на колёсах</h2>
             <p>Zero-блок (мой код)</p>
@@ -573,7 +557,6 @@
 
     </div>
 
-    <!-- ПОДВАЛ -->
     <div class="footer">
         <h3>LADA - АВТОСАЛОН</h3>
         <div class="social">
@@ -585,7 +568,6 @@
     </div>
 
     <script>
-        // Часы
         function showTime() {
             let d = new Date();
             document.getElementById('time').innerHTML = String(d.getHours()).padStart(2, '0') + ':' +
@@ -595,7 +577,19 @@
         showTime();
         setInterval(showTime, 1000);
 
-        // Отправка заявки на почту
+        const currentUser = JSON.parse(localStorage.getItem('lada_currentUser'));
+        const authLink = document.getElementById('authLink');
+
+        if (currentUser && authLink) {
+            authLink.textContent = `👤 ${currentUser.name} (Выйти)`;
+            authLink.href = '#';
+            authLink.onclick = function(e) {
+                e.preventDefault();
+                localStorage.removeItem('lada_currentUser');
+                location.reload();
+            };
+        }
+
         const form = document.getElementById('orderForm');
         const messageBox = document.getElementById('messageBox');
         const submitBtn = document.getElementById('submitBtn');
@@ -603,7 +597,7 @@
 
         form.addEventListener('submit', async function(e) {
             e.preventDefault();
-            
+
             const name = document.getElementById('name').value.trim();
             const phone = document.getElementById('phone').value.trim();
             const email = document.getElementById('email').value.trim();
@@ -656,3 +650,5 @@
 
 </body>
 </html>
+
+```
